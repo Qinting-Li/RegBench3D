@@ -1,0 +1,22 @@
+experiment: noise_outlier_sweep
+output_csv: results/noise_outlier_sweep.csv
+points: 600
+noise_sigmas: [0.0, 0.02, 0.05, 0.1]
+outlier_ratios: [0.0, 0.05, 0.1, 0.2]
+structured_outlier: true
+
+methods:
+  - point_to_point_icp
+  - point_to_plane_icp
+  - gicp
+  - ndt
+
+registration:
+  max_iterations: 60
+  max_correspondence_distance: 1.8
+  transformation_epsilon: 1.0e-6
+  rmse_epsilon: 1.0e-6
+  robust_kernel_scale: 0.15
+  voxel_size: 2.0
+  normal_k: 20
+  covariance_k: 20

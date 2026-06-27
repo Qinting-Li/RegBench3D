@@ -1,0 +1,8 @@
+max_iterations: 60
+max_correspondence_distance: 1.2
+transformation_epsilon: 1.0e-6
+rmse_epsilon: 1.0e-6
+normal_k: 20
+use_robust_kernel: true
+robust_kernel_scale: 0.15
+

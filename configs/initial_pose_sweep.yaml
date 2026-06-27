@@ -1,0 +1,21 @@
+experiment: initial_pose_sweep
+output_csv: results/convergence_basin.csv
+points: 500
+rotation_degrees: [0, 5, 10, 20, 45]
+translation_meters: [0, 0.1, 0.5, 1.0, 2.0]
+
+methods:
+  - point_to_point_icp
+  - point_to_plane_icp
+  - gicp
+  - ndt
+
+registration:
+  max_iterations: 60
+  max_correspondence_distance: 2.0
+  transformation_epsilon: 1.0e-6
+  rmse_epsilon: 1.0e-6
+  robust_kernel_scale: 0.15
+  voxel_size: 2.0
+  normal_k: 20
+  covariance_k: 20
