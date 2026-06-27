@@ -1,0 +1,19 @@
+experiment: pcl_baseline_comparison
+output_csv: results/baseline_comparison.csv
+points: 500
+enable_pcl_baseline: false
+
+methods:
+  - point_to_point_icp
+  - point_to_plane_icp
+  - ndt
+
+registration:
+  max_iterations: 60
+  max_correspondence_distance: 1.5
+  transformation_epsilon: 1.0e-6
+  rmse_epsilon: 1.0e-6
+  robust_kernel_scale: 0.15
+  voxel_size: 2.0
+  normal_k: 20
+  covariance_k: 20

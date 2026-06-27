@@ -1,0 +1,20 @@
+experiment: overlap_sweep
+output_csv: results/overlap_sweep.csv
+points: 600
+overlap_ratios: [0.9, 0.7, 0.5, 0.3, 0.1]
+
+methods:
+  - point_to_point_icp
+  - point_to_plane_icp
+  - gicp
+  - ndt
+
+registration:
+  max_iterations: 60
+  max_correspondence_distance: 1.5
+  transformation_epsilon: 1.0e-6
+  rmse_epsilon: 1.0e-6
+  robust_kernel_scale: 0.15
+  voxel_size: 2.0
+  normal_k: 20
+  covariance_k: 20

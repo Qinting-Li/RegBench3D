@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(RobustICPRegistrationLab VERSION 0.1.0 LANGUAGES CXX)
+project(RobustICPRegistrationLab VERSION 0.3.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -7,10 +7,11 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 option(BUILD_TESTS "Build unit tests" ON)
 option(ENABLE_CUDA_BACKEND "Enable optional CUDA backend hooks" OFF)
+option(ENABLE_PCL_BASELINE "Enable optional PCL baseline checks" OFF)
 
 find_package(Eigen3 CONFIG REQUIRED)
 find_package(yaml-cpp CONFIG REQUIRED)
-find_package(PCL CONFIG QUIET COMPONENTS common io kdtree features filters)
+find_package(PCL CONFIG QUIET COMPONENTS common io kdtree features filters registration)
 
 add_library(registration_lab
     src/registration/icp_point_to_point.cpp
@@ -45,6 +46,10 @@ if(ENABLE_CUDA_BACKEND)
     target_compile_definitions(registration_lab PUBLIC REGISTRATION_LAB_ENABLE_CUDA=1)
 endif()
 
+if(ENABLE_PCL_BASELINE)
+    target_compile_definitions(registration_lab PUBLIC REGISTRATION_LAB_ENABLE_PCL_BASELINE=1)
+endif()
+
 function(add_lab_app name source)
     add_executable(${name} ${source})
     target_link_libraries(${name} PRIVATE registration_lab)
@@ -61,9 +66,10 @@ if(BUILD_TESTS)
         tests/test_transform_estimation.cpp
         tests/test_icp_convergence.cpp
         tests/test_metrics.cpp
+        tests/test_degeneracy_metrics.cpp
+        tests/test_pointcloud_io.cpp
     )
     target_link_libraries(registration_lab_tests PRIVATE registration_lab GTest::gtest_main)
     include(GoogleTest)
     gtest_discover_tests(registration_lab_tests)
 endif()
-

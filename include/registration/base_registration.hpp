@@ -10,8 +10,10 @@ struct PointXYZRGBN {
     Eigen::Vector3d position = Eigen::Vector3d::Zero();
     Eigen::Vector3d normal = Eigen::Vector3d::Zero();
     Eigen::Vector3d color = Eigen::Vector3d::Zero();
+    double intensity = 0.0;
     bool has_color = false;
     bool has_normal = false;
+    bool has_intensity = false;
 };
 
 using PointCloud = std::vector<PointXYZRGBN>;
@@ -54,4 +56,3 @@ protected:
 };
 
 }  // namespace registration_lab
-

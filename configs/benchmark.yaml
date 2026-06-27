@@ -1,6 +1,7 @@
 data_root: data/synthetic
 output_csv: results/benchmark.csv
 output_json: results/benchmark.json
+enable_pcl_baseline: false
 
 methods:
   - point_to_point_icp

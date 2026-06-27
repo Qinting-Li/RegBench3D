@@ -1,5 +1,7 @@
 # Robust ICP NDT Registration Lab
 
+Status: v0.3 extends the verified synthetic benchmark to real point cloud pair protocols, KITTI/PCD/PLY loading, convergence-basin sweeps, overlap sweeps, and noise/outlier robustness sweeps. ROS2, CUDA, FAST-LIO, and large system integration remain intentionally deferred.
+
 Modular C++/Python toolkit for benchmarking robust 3D point cloud registration
 under realistic and degenerate robotics conditions. The focus is SLAM front-end
 registration, LiDAR map alignment, UAV/UGV localization, 3D reconstruction, and
@@ -57,6 +59,17 @@ cmake --build build --config Release -j 8
 ctest --test-dir build -C Release --output-on-failure
 ```
 
+## Smoke Test
+
+Run the verified Windows pipeline end to end:
+
+```powershell
+cd F:\Robust-ICP-NDT-Registration-Lab
+.\scripts\smoke_test.ps1 -VcpkgRoot F:\vcpkg
+``` 
+
+The smoke test configures, builds, runs unit tests, generates synthetic data, runs the benchmark, runs lightweight v0.3 sweeps, and creates analysis summaries. It fails on the first broken step. Add `-RunRealDataTests` to run the real-pair protocol example when sample pair files exist.
+
 ## Complete Synthetic Example
 
 No external dataset is required.
@@ -87,6 +100,31 @@ Visualize with Open3D:
   data\synthetic\clean\target.pcd
 ```
 
+## v0.3 Real Data and Sweep Examples
+
+Run a YAML-defined pair. Ground truth is optional; without it, pose-error fields are NaN but RMSE, fitness, runtime, iterations, success, and failure reason are still reported.
+
+```powershell
+build\Release\run_benchmark.exe --config configs\real_pair_example.yaml --output results\real_pairs.csv
+```
+
+Run convergence, overlap, and robustness sweeps:
+
+```powershell
+build\Release\run_benchmark.exe --config configs\initial_pose_sweep.yaml --output results\convergence_basin_raw.csv
+build\Release\run_benchmark.exe --config configs\overlap_sweep.yaml --output results\overlap_sweep_raw.csv
+build\Release\run_benchmark.exe --config configs\noise_outlier_sweep.yaml --output results\noise_outlier_sweep_raw.csv
+```
+
+Generate v0.3 summaries and plots:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\analyze_results.py --input results\convergence_basin_raw.csv --output results\analysis
+.\.venv\Scripts\python.exe scripts\analyze_results.py --input results\overlap_sweep_raw.csv --output results\analysis
+.\.venv\Scripts\python.exe scripts\analyze_results.py --input results\noise_outlier_sweep_raw.csv --output results\analysis
+```
+
+Expected outputs include `convergence_basin.csv`, `overlap_sweep.csv`, `noise_outlier_sweep.csv`, and the corresponding success-rate plots under `results/analysis`.
 ## Benchmark Protocol
 
 The default benchmark evaluates:
@@ -145,3 +183,14 @@ cloud, initial guess, and result metadata. This makes it straightforward to wrap
 the algorithms as ROS2 components, plug them into FAST-LIO or LiDAR-inertial
 front-ends, or replace the nearest-neighbor and residual loops with CUDA kernels.
 
+
+
+## Validation Docs
+
+- docs/numerical_validation.md
+- docs/benchmark_interpretation.md
+- docs/windows_vcpkg_notes.md
+- docs/real_data_protocol.md
+- docs/kitti_format.md
+- docs/convergence_basin.md
+- docs/pcl_baseline_comparison.md

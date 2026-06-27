@@ -2,7 +2,6 @@
 
 #include <array>
 #include <cctype>
-#include <cstdint>
 #include <filesystem>
 #include <fstream>
 #include <sstream>
@@ -53,6 +52,8 @@ PointCloud loadKittiBin(const std::string& path) {
     while (in.read(reinterpret_cast<char*>(record.data()), sizeof(float) * record.size())) {
         PointXYZRGBN p;
         p.position = Eigen::Vector3d(record[0], record[1], record[2]);
+        p.intensity = record[3];
+        p.has_intensity = true;
         cloud.push_back(p);
     }
     return cloud;
@@ -60,11 +61,28 @@ PointCloud loadKittiBin(const std::string& path) {
 
 }  // namespace
 
-PointCloud loadPointCloud(const std::string& path) {
+PointCloudFileFormat pointCloudFileFormat(const std::string& path) {
     const auto ext = extensionOf(path);
-    if (ext == ".bin") return loadKittiBin(path);
-    if (ext == ".pcd" || ext == ".ply") return loadAsciiXYZ(path, true);
-    if (ext == ".xyz" || ext == ".txt" || ext == ".csv") return loadAsciiXYZ(path, false);
+    if (ext == ".bin") return PointCloudFileFormat::KittiBin;
+    if (ext == ".pcd") return PointCloudFileFormat::Pcd;
+    if (ext == ".ply") return PointCloudFileFormat::Ply;
+    if (ext == ".xyz" || ext == ".txt" || ext == ".csv") return PointCloudFileFormat::XyzText;
+    return PointCloudFileFormat::Unknown;
+}
+
+PointCloud loadPointCloud(const std::string& path) {
+    switch (pointCloudFileFormat(path)) {
+        case PointCloudFileFormat::KittiBin:
+            return loadKittiBin(path);
+        case PointCloudFileFormat::Pcd:
+        case PointCloudFileFormat::Ply:
+            return loadAsciiXYZ(path, true);
+        case PointCloudFileFormat::XyzText:
+            return loadAsciiXYZ(path, false);
+        case PointCloudFileFormat::Unknown:
+            break;
+    }
+    const auto ext = extensionOf(path);
     throw std::runtime_error("unsupported point cloud extension: " + ext);
 }
 
@@ -108,4 +126,3 @@ Eigen::Matrix4d loadTransform(const std::string& path) {
 }
 
 }  // namespace registration_lab
-
