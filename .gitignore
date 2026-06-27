@@ -1,0 +1,16 @@
+build/
+cmake-build-*/
+*.user
+*.suo
+*.vcxproj.user
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/external/
+data/synthetic/
+results/*.csv
+results/*.json
+results/analysis/
+*.log
+vcpkg_installed/

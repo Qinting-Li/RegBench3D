@@ -1,0 +1,11 @@
+{
+  "name": "robust-icp-ndt-registration-lab",
+  "version-string": "0.1.0",
+  "description": "Benchmark toolkit for robust 3D point cloud registration methods.",
+  "dependencies": [
+    "eigen3",
+    "yaml-cpp",
+    "pcl",
+    "gtest"
+  ]
+}

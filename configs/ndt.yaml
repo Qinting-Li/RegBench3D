@@ -1,0 +1,6 @@
+max_iterations: 50
+max_correspondence_distance: 2.0
+transformation_epsilon: 1.0e-6
+rmse_epsilon: 1.0e-6
+voxel_size: 1.0
+
